@@ -1,7 +1,19 @@
+![Google Search Scraper — Python   /   CSV output](guide.svg)
 
 # Google Search Scraper
 
 This Python script allows you to scrape Google search results for a specific domain. It's useful for SEO analysis, content auditing, and general web research.
+
+## Check the CSV before a run
+
+After [installing dependencies](#installation), use a fresh output filename for each run. The script opens the file in write mode and replaces existing contents, even if no results arrive.
+
+```sh
+python3 search_scraper.py --help
+python3 search_scraper.py sample example.com --max-pages 0 --output sample-header.csv
+```
+
+The second command writes just the header without requesting any pages. Expect `Title,URL,Description` in normal mode or `URL` with `--urls-only`. A header alone after a live run does not establish that the domain has no indexed pages.
 
 ## Features
 
